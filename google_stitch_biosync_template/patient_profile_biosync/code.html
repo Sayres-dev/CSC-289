@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>BioSync Patient Profile</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-primary": "#ffffff",
+                      "on-tertiary-fixed-variant": "#930005",
+                      "on-error": "#ffffff",
+                      "tertiary-fixed-dim": "#ffb4a9",
+                      "primary-fixed": "#d8e2ff",
+                      "surface-bright": "#f7f9fc",
+                      "on-secondary-container": "#004b75",
+                      "surface-dim": "#d8dadd",
+                      "on-secondary-fixed": "#001d32",
+                      "inverse-on-surface": "#eff1f4",
+                      "outline": "#75777f",
+                      "tertiary": "#3d0001",
+                      "surface-tint": "#4e5e83",
+                      "primary": "#041839",
+                      "on-tertiary": "#ffffff",
+                      "primary-container": "#1c2d4f",
+                      "on-surface": "#191c1e",
+                      "on-surface-variant": "#44474e",
+                      "surface-container": "#eceef1",
+                      "secondary-fixed": "#cde5ff",
+                      "secondary-container": "#6cbdfe",
+                      "on-error-container": "#93000a",
+                      "on-tertiary-container": "#ff6050",
+                      "error": "#ba1a1a",
+                      "primary-fixed-dim": "#b6c6f1",
+                      "on-secondary": "#ffffff",
+                      "outline-variant": "#c5c6cf",
+                      "surface": "#f7f9fc",
+                      "error-container": "#ffdad6",
+                      "surface-container-highest": "#e0e3e6",
+                      "secondary": "#006398",
+                      "surface-variant": "#e0e3e6",
+                      "on-primary-fixed": "#071a3c",
+                      "surface-container-low": "#f2f4f7",
+                      "on-primary-fixed-variant": "#36466a",
+                      "on-tertiary-fixed": "#410001",
+                      "inverse-surface": "#2d3133",
+                      "tertiary-fixed": "#ffdad5",
+                      "tertiary-container": "#640002",
+                      "background": "#f7f9fc",
+                      "surface-container-lowest": "#ffffff",
+                      "on-secondary-fixed-variant": "#004b74",
+                      "on-background": "#191c1e",
+                      "inverse-primary": "#b6c6f1",
+                      "secondary-fixed-dim": "#94ccff",
+                      "surface-container-high": "#e6e8eb"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "fontFamily": {
+                      "headline": ["Manrope"],
+                      "body": ["Inter"],
+                      "label": ["Inter"]
+              }
+            }
+          }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, .font-headline { font-family: 'Manrope', sans-serif; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface">
+<div class="flex min-h-screen">
+<!-- SideNavBar -->
+<aside class="hidden md:flex flex-col h-screen w-64 fixed left-0 top-0 bg-[#f7f9fc] dark:bg-slate-950 p-4 gap-2 z-40">
+<div class="px-4 py-6">
+<span class="text-lg font-bold text-[#041839] dark:text-white">BioSync</span>
+<p class="text-xs text-on-surface-variant font-medium mt-1">Clinical Workspace</p>
+<p class="text-[10px] text-on-surface-variant/70 uppercase tracking-widest mt-0.5">Dr. Henderson</p>
+</div>
+<nav class="flex flex-col gap-1 flex-grow">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:text-[#041839] dark:text-slate-400 hover:bg-white/50 transition-all active:translate-x-1 duration-200 font-manrope text-sm font-medium" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+                    Overview
+                </a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:text-[#041839] dark:text-slate-400 hover:bg-white/50 transition-all active:translate-x-1 duration-200 font-manrope text-sm font-medium" href="#">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+                    Documents
+                </a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:text-[#041839] dark:text-slate-400 hover:bg-white/50 transition-all active:translate-x-1 duration-200 font-manrope text-sm font-medium" href="#">
+<span class="material-symbols-outlined" data-icon="trending_up">trending_up</span>
+                    Trends
+                </a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#006398] bg-white dark:bg-slate-900 rounded-lg shadow-sm shadow-blue-900/5 border-l-4 border-[#006398] transition-all active:translate-x-1 duration-200 font-manrope text-sm font-medium" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+                    Linked Patients
+                </a>
+</nav>
+<div class="mt-auto flex flex-col gap-1 border-t border-outline-variant/10 pt-4">
+<button class="mb-4 bg-gradient-to-br from-[#041839] to-[#1c2d4f] text-white rounded-full py-2.5 px-4 font-semibold text-sm flex items-center justify-center gap-2 active:scale-95 transition-transform shadow-md">
+<span class="material-symbols-outlined text-sm" data-icon="add">add</span>
+                    Add Patient
+                </button>
+<a class="flex items-center gap-3 px-4 py-2 text-slate-500 hover:text-[#041839] text-sm" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="settings">settings</span>
+                    Settings
+                </a>
+<a class="flex items-center gap-3 px-4 py-2 text-slate-500 hover:text-[#041839] text-sm" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="help">help</span>
+                    Support
+                </a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-grow md:ml-64 min-h-screen">
+<!-- TopNavBar (Embedded in Content) -->
+<header class="fixed top-0 right-0 left-0 md:left-64 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md z-30 shadow-sm shadow-blue-900/5 px-6 py-3 flex justify-between items-center font-manrope tracking-tight">
+<div class="flex items-center gap-4">
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant/60" data-icon="search">search</span>
+<input class="bg-surface-container-low border-none rounded-full pl-10 pr-4 py-2 text-sm w-64 focus:ring-2 focus:ring-secondary/20 focus:bg-surface-container-lowest transition-all" placeholder="Search clinical records..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-5">
+<button class="relative text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-0 right-0 w-2 h-2 bg-error rounded-full border-2 border-white"></span>
+</button>
+<div class="flex items-center gap-3 pl-4 border-l border-outline-variant/30">
+<div class="text-right hidden sm:block">
+<p class="text-xs font-bold text-primary">Dr. Sarah Henderson</p>
+<p class="text-[10px] text-on-surface-variant">Cardiology</p>
+</div>
+<img alt="User profile" class="w-9 h-9 rounded-full object-cover border border-outline-variant/20" data-alt="professional portrait of a female doctor in a white lab coat with a warm and confident expression" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA0XFi8I4s2MDcvF-V_ZNiJwuJ9Ift4HHX9Y-7SYphbxC1AbHoY1fScpVHXVRPTG-6GeQKyXzE6dyqkVRbOOV9KsY2C9WgMQYqE1_86gWNFNjC9wNJcBcX-okPCtL8BMPhR-P0jFiM9vyQVHbvSczjJ5cHSHmnRyqXepZDnl734YW-8VZ887px46of-CsfuY9FVe-N3s9R5aAHZ4h1LKEialGeWiPKcMvZKWNy7fA86bxlBTw66-ITifSM5me9eQyh15kgwBFMi5nkb"/>
+</div>
+</div>
+</header>
+<!-- Page Content -->
+<div class="pt-24 px-6 pb-12 max-w-7xl mx-auto space-y-8">
+<!-- Patient Header / Intentional Asymmetry -->
+<div class="flex flex-col md:flex-row justify-between items-end gap-6 border-b border-outline-variant/10 pb-8">
+<div class="flex gap-6 items-center">
+<div class="w-24 h-24 rounded-2xl overflow-hidden shadow-lg">
+<img alt="Patient photo" class="w-full h-full object-cover" data-alt="close up portrait of an elderly woman with soft natural lighting and a peaceful expression" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC8wtJ0EBbtaUh4qyBUlNvUOeuHvxu1WMnA0UB5Y_pybPz27yXoCY5z3tI5XZdpIfyQiqOf1qoY11syIQ0JFAGH8ALkMraeu40ZtY6_Jrdcl7KWgql-qbd4uAn3jtSxcZ_jglrwn5mXJ_viXSmpkRmLCxeNZVNkKZRYQGaSirW8JJWNnRlmVPWeW1v1ZQI6pa5kZBkWrQPMZWl3sJCJB3jsRUUd_lobTln6DZfARrudAjnp1BWvE8WQLIYQ2tzAETCIanulblYtEsAB"/>
+</div>
+<div>
+<span class="bg-secondary/10 text-secondary text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full">Patient Profile</span>
+<h1 class="text-4xl font-extrabold text-primary tracking-tight mt-1">Elena Rostova</h1>
+<div class="flex gap-4 mt-2 text-on-surface-variant text-sm font-medium">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-base" data-icon="calendar_today">calendar_today</span> 68 Years Old</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-base" data-icon="fingerprint">fingerprint</span> ID: #BS-99201</span>
+</div>
+</div>
+</div>
+<div class="flex gap-3">
+<button class="bg-surface-container-low text-primary px-5 py-2.5 rounded-full font-semibold text-sm hover:bg-surface-container-high transition-colors active:scale-95">Edit Details</button>
+<button class="bg-gradient-to-br from-primary to-primary-container text-white px-6 py-2.5 rounded-full font-semibold text-sm shadow-md active:scale-95 transition-transform">Download Report</button>
+</div>
+</div>
+<!-- Bento Grid Layout for Biometrics -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+<!-- Main Vital: Heart Rate -->
+<div class="md:col-span-8 bg-surface-container-lowest rounded-xl p-8 shadow-sm shadow-blue-900/5 relative overflow-hidden flex flex-col justify-between">
+<div class="absolute top-0 left-0 w-1.5 h-full bg-secondary"></div>
+<div class="flex justify-between items-start">
+<div>
+<p class="text-on-surface-variant text-sm font-semibold mb-1">Resting Heart Rate</p>
+<div class="flex items-baseline gap-2">
+<span class="text-5xl font-extrabold text-primary tracking-tighter">72</span>
+<span class="text-secondary font-bold">BPM</span>
+</div>
+</div>
+<div class="bg-secondary/5 p-3 rounded-xl">
+<span class="material-symbols-outlined text-secondary text-3xl" data-icon="favorite" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</div>
+</div>
+<div class="mt-12 h-32 w-full relative">
+<!-- Visual placeholder for a medical chart line -->
+<svg class="w-full h-full" viewbox="0 0 400 100">
+<path d="M0,80 Q50,75 80,40 T160,50 T240,20 T320,60 T400,30" fill="none" stroke="#006398" stroke-linecap="round" stroke-width="3"></path>
+<path d="M0,80 Q50,75 80,40 T160,50 T240,20 T320,60 T400,30 V100 H0 Z" fill="url(#gradient-chart)" opacity="0.1"></path>
+<defs>
+<lineargradient id="gradient-chart" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#006398"></stop>
+<stop offset="100%" stop-color="transparent"></stop>
+</lineargradient>
+</defs>
+</svg>
+<div class="flex justify-between mt-2 text-[10px] text-on-surface-variant font-bold uppercase tracking-wider">
+<span>08:00 AM</span>
+<span>12:00 PM</span>
+<span>04:00 PM</span>
+<span>08:00 PM</span>
+</div>
+</div>
+</div>
+<!-- Side Vital: Blood Pressure -->
+<div class="md:col-span-4 bg-surface-container-low rounded-xl p-8 flex flex-col justify-between">
+<div>
+<p class="text-on-surface-variant text-sm font-semibold mb-1">Blood Pressure</p>
+<div class="flex items-baseline gap-1">
+<span class="text-4xl font-extrabold text-primary tracking-tighter">118/76</span>
+<span class="text-on-surface-variant text-xs font-bold">mmHg</span>
+</div>
+<div class="inline-flex items-center gap-2 mt-3 px-3 py-1 bg-green-100 text-green-800 rounded-full text-[10px] font-bold">
+<span class="w-1.5 h-1.5 bg-green-600 rounded-full"></span>
+                                OPTIMAL RANGE
+                            </div>
+</div>
+<div class="mt-8 space-y-4">
+<div class="flex justify-between items-center text-sm">
+<span class="text-on-surface-variant">Systolic</span>
+<span class="font-bold text-primary">High</span>
+</div>
+<div class="w-full bg-outline-variant/20 h-1.5 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[85%] rounded-full"></div>
+</div>
+<div class="flex justify-between items-center text-sm">
+<span class="text-on-surface-variant">Diastolic</span>
+<span class="font-bold text-primary">Normal</span>
+</div>
+<div class="w-full bg-outline-variant/20 h-1.5 rounded-full overflow-hidden">
+<div class="bg-secondary h-full w-[65%] rounded-full"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Main Section: Documents & Records -->
+<div class="space-y-6">
+<div class="flex justify-between items-center">
+<h2 class="text-xl font-bold text-primary flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary" data-icon="folder_open">folder_open</span>
+                            Recently Uploaded Documents
+                        </h2>
+<button class="text-secondary text-sm font-bold hover:underline">View All Records</button>
+</div>
+<div class="space-y-3">
+<!-- Document Row 1 -->
+<div class="bg-surface-container-lowest p-5 rounded-xl flex flex-col sm:flex-row items-center gap-4 transition-all hover:bg-white border border-transparent hover:border-secondary/10 group">
+<div class="w-12 h-12 bg-red-50 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-red-600 text-2xl" data-icon="picture_as_pdf">picture_as_pdf</span>
+</div>
+<div class="flex-grow text-center sm:text-left">
+<h3 class="font-bold text-primary text-base">Echocardiogram_Results_Q3.pdf</h3>
+<p class="text-xs text-on-surface-variant flex items-center justify-center sm:justify-start gap-3 mt-1">
+<span>Added 2 days ago</span>
+<span class="w-1 h-1 bg-outline-variant rounded-full"></span>
+<span>2.4 MB</span>
+</p>
+</div>
+<div class="flex items-center gap-6">
+<div class="px-4 py-1 rounded-full bg-green-50 text-green-700 text-[10px] font-bold uppercase tracking-widest">
+                                    Verified
+                                </div>
+<div class="flex gap-1">
+<button class="p-2 text-on-surface-variant hover:text-primary hover:bg-surface-container-low rounded-lg transition-colors">
+<span class="material-symbols-outlined" data-icon="visibility">visibility</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:text-primary hover:bg-surface-container-low rounded-lg transition-colors">
+<span class="material-symbols-outlined" data-icon="download">download</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Document Row 2 -->
+<div class="bg-surface-container-lowest p-5 rounded-xl flex flex-col sm:flex-row items-center gap-4 transition-all hover:bg-white border border-transparent hover:border-secondary/10 group">
+<div class="w-12 h-12 bg-blue-50 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-blue-600 text-2xl" data-icon="description">description</span>
+</div>
+<div class="flex-grow text-center sm:text-left">
+<h3 class="font-bold text-primary text-base">Medication_History_Review.docx</h3>
+<p class="text-xs text-on-surface-variant flex items-center justify-center sm:justify-start gap-3 mt-1">
+<span>Added Oct 12, 2023</span>
+<span class="w-1 h-1 bg-outline-variant rounded-full"></span>
+<span>842 KB</span>
+</p>
+</div>
+<div class="flex items-center gap-6">
+<div class="px-4 py-1 rounded-full bg-surface-container-high text-on-surface-variant text-[10px] font-bold uppercase tracking-widest">
+                                    Pending
+                                </div>
+<div class="flex gap-1">
+<button class="p-2 text-on-surface-variant hover:text-primary hover:bg-surface-container-low rounded-lg transition-colors">
+<span class="material-symbols-outlined" data-icon="visibility">visibility</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:text-primary hover:bg-surface-container-low rounded-lg transition-colors">
+<span class="material-symbols-outlined" data-icon="download">download</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Document Row 3 -->
+<div class="bg-surface-container-lowest p-5 rounded-xl flex flex-col sm:flex-row items-center gap-4 transition-all hover:bg-white border border-transparent hover:border-secondary/10 group">
+<div class="w-12 h-12 bg-amber-50 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-amber-600 text-2xl" data-icon="image">image</span>
+</div>
+<div class="flex-grow text-center sm:text-left">
+<h3 class="font-bold text-primary text-base">Chest_Xray_Scan_Lateral.jpg</h3>
+<p class="text-xs text-on-surface-variant flex items-center justify-center sm:justify-start gap-3 mt-1">
+<span>Added Oct 08, 2023</span>
+<span class="w-1 h-1 bg-outline-variant rounded-full"></span>
+<span>5.1 MB</span>
+</p>
+</div>
+<div class="flex items-center gap-6">
+<div class="px-4 py-1 rounded-full bg-green-50 text-green-700 text-[10px] font-bold uppercase tracking-widest">
+                                    Verified
+                                </div>
+<div class="flex gap-1">
+<button class="p-2 text-on-surface-variant hover:text-primary hover:bg-surface-container-low rounded-lg transition-colors">
+<span class="material-symbols-outlined" data-icon="visibility">visibility</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:text-primary hover:bg-surface-container-low rounded-lg transition-colors">
+<span class="material-symbols-outlined" data-icon="download">download</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Secondary Section: Care Team & Notes -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+<!-- Notes Card -->
+<div class="bg-white/50 backdrop-blur-sm rounded-xl p-8 border border-outline-variant/10">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-bold text-primary">Clinical Notes</h3>
+<button class="text-secondary text-xs font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-sm" data-icon="edit">edit</span>
+                                Add Note
+                            </button>
+</div>
+<div class="space-y-4">
+<div class="p-4 bg-surface-container-low rounded-lg">
+<p class="text-sm text-on-surface leading-relaxed">Patient reports mild fatigue after morning walks. Recommended adjustment of Beta-blocker timing. Follow up in 2 weeks.</p>
+<p class="text-[10px] font-bold text-on-surface-variant mt-3 uppercase tracking-tighter">OCT 14, 2023 • DR. HENDERSON</p>
+</div>
+<div class="p-4 bg-surface-container-low rounded-lg opacity-60">
+<p class="text-sm text-on-surface leading-relaxed">Routine cardiac screening. Values stable. Continued current therapy plan.</p>
+<p class="text-[10px] font-bold text-on-surface-variant mt-3 uppercase tracking-tighter">SEP 22, 2023 • DR. HENDERSON</p>
+</div>
+</div>
+</div>
+<!-- Care Team Card -->
+<div class="bg-surface-container-low rounded-xl p-8">
+<h3 class="font-bold text-primary mb-6">Care Team</h3>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div class="flex items-center gap-3 p-3 bg-surface-container-lowest rounded-xl shadow-sm shadow-blue-900/5">
+<img alt="Doctor profile" class="w-10 h-10 rounded-full object-cover" data-alt="professional portrait of a medical expert with glasses in clinical setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCM2AUTPnMCrPpGYRCo7BMK81SLsKHlI950bqOGiJ8GmW-Hr6DT9C_YmVvM_QDsB6WgnsogOzlp2TwRIB-gRwJqFHgLupjpH2id8g3BZsnOHxTak5uETAOanNzXRmBkAH873Tx5aZ9iGLs-iAgvnHCvyVw41DajsZpbgmiSYif-XG-2T8JbjaZnjnZpQ08xFiFE0Tkn-KPXDD-j6ULt0si0ufpmJ3FTa3HKEvZvm2xkRw1hFneqnJAU0Lp0N-XLfwu4z_NvNd_Tp6EF"/>
+<div>
+<p class="text-xs font-bold text-primary">Dr. Sarah Henderson</p>
+<p class="text-[10px] text-on-surface-variant">Primary Cardiologist</p>
+</div>
+</div>
+<div class="flex items-center gap-3 p-3 bg-surface-container-lowest rounded-xl shadow-sm shadow-blue-900/5">
+<img alt="Doctor profile" class="w-10 h-10 rounded-full object-cover" data-alt="male doctor in white coat with friendly expression and modern medical office background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCmfQWIGw6yDtgx-6H6xB060-_JHR-H0op7vIUbXOPUCqkUEMGR3eBtEzwM9dc5VBZmdvjzrIPXj_8z3slebu-kllriAaOaMTw3OCKSxhNU9pG5d0i8MdR0-xz47nB0UVQHIQV4D44yyT3HtFFj4FgywdnmqrXjoS3xnEmWfL4h0NvWH0eYrkFvAf_z4Mu9BBgUGXKisHHuizBJfYAqV6QrcZ_h6-TevD2Uw3mJ_wZrAoN11cXUhsANquaqDgjKe-5bqKdG9al7IeiX"/>
+<div>
+<p class="text-xs font-bold text-primary">Dr. James Wilson</p>
+<p class="text-[10px] text-on-surface-variant">General Practice</p>
+</div>
+</div>
+<div class="flex items-center gap-3 p-3 bg-surface-container-lowest rounded-xl shadow-sm shadow-blue-900/5">
+<img alt="Doctor profile" class="w-10 h-10 rounded-full object-cover" data-alt="nurse practitioner with short hair wearing blue scrubs with soft studio lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCq4z9RbcfD6vuqAWWpJhSSKC7lZtmLF4lVFoWZmoqEcxN1xck8bJ5rfO15n3IwF6jlu2MFYDyD2_Y8y18u6MAWQW4qNoG3oGr0F8VYAF392-OsqfYjPpp6l5pYYh2-X1H1CqIa1McV_C18vbs-FofeFWpJbtshTelaSikNvXn-kg9-G-gkkZBslcEZ5mbKFIDNLBtY9tY0f4uiOTJEQoqnAHAuAcMLDznG0MNJqUHQ5EYhS5bzQVsULMsastDK6qFz0Gd3EojQdRVb"/>
+<div>
+<p class="text-xs font-bold text-primary">Maria Garcia</p>
+<p class="text-[10px] text-on-surface-variant">Care Coordinator</p>
+</div>
+</div>
+<button class="border-2 border-dashed border-outline-variant/30 rounded-xl flex items-center justify-center gap-2 hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="group_add">group_add</span>
+<span class="text-[10px] font-bold text-on-surface-variant uppercase">Assign Team</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- Mobile Navigation (Bottom Bar) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full bg-white/95 backdrop-blur-md border-t border-outline-variant/10 z-50 flex justify-around items-center py-3">
+<a class="flex flex-col items-center gap-1 text-secondary" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="text-[10px] font-bold">Home</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-on-surface-variant" href="#">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+<span class="text-[10px] font-medium">Docs</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-on-surface-variant" href="#">
+<span class="material-symbols-outlined" data-icon="trending_up">trending_up</span>
+<span class="text-[10px] font-medium">Trends</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-on-surface-variant" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="text-[10px] font-medium">Profile</span>
+</a>
+</nav>
+</body></html>
